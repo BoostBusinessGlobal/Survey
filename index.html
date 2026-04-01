@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buzbo Local Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-border-secondary: #eaeaea;
+  --color-border-tertiary: #f0f0f0;
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #5A5A5C;
+  --color-text-tertiary: #8E8E93;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #F9F9F9;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --buzbo-red: #8B1A1A;
+  --buzbo-terracotta: #F0997B;
+  --buzbo-cream: #FAECE7;
+  --buzbo-sand: #FDFBFA;
+  --buzbo-dark-brown: #712B13;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--buzbo-sand);
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+.logo { height: 36px; }
+.lang-toggle {
+  display: flex;
+  gap: 8px;
+  background: var(--color-background-primary);
+  padding: 4px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.lang-btn {
+  border: none;
+  background: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lang-btn.active {
+  background: var(--buzbo-cream);
+  color: var(--buzbo-dark-brown);
+}
+.w {
+  padding: 2rem 1rem;
+  max-width: 620px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
+.prog {
+  height: 4px;
+  background: #E5E5E5;
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--buzbo-red);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.qb {
+  display: none;
+  animation: fadeIn 0.4s ease forwards;
+}
+.qb.on { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.qn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--buzbo-red);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.qt {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.qs {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.opt {
+  padding: 16px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.opt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.opt.sel {
+  border: 2px solid var(--buzbo-red);
+  background: var(--buzbo-cream);
+  color: var(--buzbo-dark-brown);
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(139,26,26,0.08);
+  transform: translateY(-2px);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  background: var(--color-background-primary);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  transition: all 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.card.sel {
+  border: 2px solid var(--buzbo-red);
+  background: var(--buzbo-cream);
+  box-shadow: 0 4px 16px rgba(139,26,26,0.08);
+  transform: translateY(-2px);
+}
+.card.sel .ct { color: var(--buzbo-dark-brown); }
+.ct {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+.cs {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tag {
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  background: var(--color-background-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+.tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.tag.sel {
+  background: var(--buzbo-cream);
+  color: var(--buzbo-dark-brown);
+  border-color: var(--buzbo-terracotta);
+  font-weight: 500;
+  transform: translateY(-2px);
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-border-secondary);
+  padding-top: 1.5rem;
+}
+.nav-btns {
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: #EAEAEA;
+  transition: all 0.2s ease;
+}
+.btn:hover { background: #DCDCDC; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.p {
+  background: var(--buzbo-red);
+  color: white;
+  box-shadow: 0 4px 12px rgba(139,26,26,0.2);
+}
+.btn.p:hover {
+  background: #7A1616;
+  box-shadow: 0 6px 16px rgba(139,26,26,0.3);
+}
+.cnt {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-md);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  resize: vertical;
+  min-height: 100px;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  transition: all 0.2s;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--buzbo-red);
+  box-shadow: 0 4px 16px rgba(139,26,26,0.08);
+}
+.other-input {
+  min-height: 60px;
+  margin-top: 12px;
+}
+.done {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.done-av {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--buzbo-cream);
+  color: var(--buzbo-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 28px;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+.done-t {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+.done-s {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn.loading .txt { display: none; }
+.btn.loading .spinner { display: inline-block; }
+@media (max-width: 600px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .header { padding: 1rem; }
+  .w { padding: 1rem; }
+  .qt { font-size: 22px; }
+  .nav { flex-direction: column-reverse; gap: 16px; align-items: stretch; }
+  .nav-btns { justify-content: space-between; }
+  .cnt { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="Logo buzbo copy.png" alt="Buzbo Logo" class="logo">
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<div class="w">
+  <div class="prog"><div class="prog-fill" id="pf" style="width:12%"></div></div>
+
+  <!-- Dynamic Question Container -->
+  <div id="survey-container"></div>
+</div>
+
+<script>
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xvzvqkor";
+
+const content = {
+  nl: {
+    ui: {
+      question: "Vraag",
+      of: "van",
+      back: "Terug",
+      next: "Volgende",
+      submit: "Verstuur",
+      submitting: "Even geduld...",
+      other_placeholder: "Andere gedachten? (Optioneel)"
+    },
+    done: {
+      title: "Jouw strategie is binnen.",
+      sub: "Vrijdag delen we wat de groep zei. En de uitkomst gaat direct de event aanpak in — niet in een spreadsheet, maar in de beslissingen die we deze week nemen."
+    },
+    questions: [
+      {
+        id: "q1",
+        title: "Coworking spaces als partner — slim of overbodig?",
+        desc: "Het idee: Buzbo organiseert events in coworking spaces. Zij leveren de ruimte, wij leveren de mensen. Hun leden (bedrijven én professionals) zijn precies wie wij zoeken. Wat denk jij?",
+        type: "opts",
+        options: [
+          { val: "Slim", lbl: "Slim — zij hebben al een community die wij anders koud moeten benaderen" },
+          { val: "Gevaarlijk", lbl: "Gevaarlijk — je wordt afhankelijk en ze kunnen de spelregels veranderen" },
+          { val: "Prima als opstap", lbl: "Prima als opstap — maar op termijn wil je je eigen locaties" },
+          { val: "Onverschillig", lbl: "De locatie maakt mij niet uit — het gaat om wie er is" }
+        ]
+      },
+      {
+        id: "q2",
+        title: "Wat zou jou écht naar een Buzbo event trekken?",
+        desc: "Niet wat je netjes zou zeggen — wat je eerlijk denkt.",
+        type: "opts",
+        options: [
+          { val: "Wie er komen", lbl: "Ik weet van tevoren wie er komen — en waarom we een match zijn" },
+          { val: "Onverwante ontmoeting", lbl: "De kans om iemand te ontmoeten die ik normaal nooit zou tegenkomen" },
+          { val: "Manager spreken", lbl: "Een manager spreken zonder dat het een sollicitatiegesprek voelt" },
+          { val: "Leuke avond", lbl: "Gewoon een leuke avond met slimme mensen — de rest is bonus" }
+        ]
+      },
+      {
+        id: "q3",
+        title: "Hoe organiseer jij dit event? Jij bent de founder voor een avond.",
+        desc: "Kies de opzet die jij zou uitvoeren als jij Buzbo was.",
+        type: "cards",
+        options: [
+          { val: "Pre-matched", title: "Pre-matched gesprekken", sub: "Je weet vooraf met wie je praat en waarom" },
+          { val: "Open app", title: "Open borrel + app-suggesties", sub: "Vrij rondlopen, app toont wie je moet spreken" },
+          { val: "Pitch", title: "Pitchronde + netwerken", sub: "Iedereen stelt zich kort voor, daarna los" },
+          { val: "Thematisch", title: "Thematisch per sector", sub: "Sales, marketing of tech — gefocuste groep" }
+        ]
+      },
+      {
+        id: "q4",
+        title: "De local host — ervaren netwerker of enthousiaste starter?",
+        desc: "Iemand uit de stad begeleidt de avond. Wat geeft jou meer vertrouwen?",
+        type: "opts",
+        options: [
+          { val: "Ervaren", lbl: "Ervaren — iemand met een naam en netwerk. Geloofwaardigheid telt." },
+          { val: "Starter", lbl: "Enthousiaste student of starter — energie en authenticiteit winnen van status" },
+          { val: "Maakt niet uit", lbl: "Maakt niet uit — als de match maar klopt met de Buzbo-vibe" },
+          { val: "Geen host", lbl: "Liever geen host — laat de community het zelf doen" }
+        ]
+      },
+      {
+        id: "q5",
+        title: "Een career coach of loopbaanexpert op het event — toegevoegde waarde of niet?",
+        desc: "Sommige events hebben een spreker of expert. Buzbo-events gaan over verbinding, niet over advies. Maar misschien wil je toch iemand met inzicht?",
+        type: "opts",
+        options: [
+          { val: "Nee", lbl: "Nee — ik kom voor de mensen, niet voor een praatje van een expert" },
+          { val: "Ja kort", lbl: "Ja maar kort — 10 minuten max, een scherpe stelling over werk en waarden" },
+          { val: "Gratis advies", lbl: "Alleen als ik er zelf iets aan heb — bijv. een gratis kort adviesgesprekje" },
+          { val: "Maakt niet uit", lbl: "Maakt mij echt niet uit" }
+        ]
+      },
+      {
+        id: "q6",
+        title: "Wat is het grootste risico van een Buzbo event?",
+        desc: "Wij denken dat we dit kunnen oplossen — maar jij ziet misschien iets wat wij missen.",
+        type: "opts",
+        options: [
+          { val: "Sollicitatieronde", lbl: "Het voelt toch als een sollicitatieronde — mensen zijn op hun hoede" },
+          { val: "Onbalans", lbl: "Te weinig managers, te veel professionals — onbalans in de zaal" },
+          { val: "Onbekend", lbl: "Mensen kennen Buzbo nog niet — te weinig vertrouwen om te komen" },
+          { val: "Gewone borrel", lbl: "Het wordt gewoon een netwerkborrel — geen onderscheid met wat al bestaat" }
+        ]
+      },
+      {
+        id: "q7",
+        title: "Elke 6 weken een event per stad. Realistisch of te ambitieus?",
+        desc: "We willen dit schaalbaar maken — Den Haag eerst, daarna Amsterdam, Rotterdam, Utrecht. Wat denk jij?",
+        type: "opts",
+        options: [
+          { val: "Realistisch", lbl: "Realistisch — als je goede lokale hosts hebt die het trekken" },
+          { val: "Te ambitieus", lbl: "Te ambitieus — begin met 1 stad, doe het uitzonderlijk goed, dan pas schalen" },
+          { val: "Frequentie te hoog", lbl: "Frequentie is te hoog — mensen haken af als het te gewoon wordt" },
+          { val: "Uitvoering lastig", lbl: "Onderschat de uitvoering — dit kost veel meer energie dan je denkt" }
+        ]
+      },
+      {
+        id: "q8",
+        title: "Als jij dit event zou organiseren — wat is het eerste wat je regelt?",
+        desc: "Jij bent de founder voor een avond. Eerste prioriteit? We zijn opzoek naar iemand die met mij mee deze events gaat organiseren; ben jij of ken je iemand?",
+        type: "text",
+        placeholder: "Bijv: de juiste locatie, de eerste 5 business managers bevestigd... En op de extra vraag: Ik ken wel iemand/Ja dit ben ik!"
+      }
+    ]
+  },
+  en: {
+    ui: {
+      question: "Question",
+      of: "of",
+      back: "Back",
+      next: "Next",
+      submit: "Submit",
+      submitting: "Submitting...",
+      other_placeholder: "Other thoughts? (Optional)"
+    },
+    done: {
+      title: "Your strategy is in.",
+      sub: "Friday we'll share what the group said. And the outcomes go directly into the event approach — not in a spreadsheet, but in the decisions we make this week."
+    },
+    questions: [
+      {
+        id: "q1",
+        title: "Coworking spaces as partners — smart or redundant?",
+        desc: "The idea: Buzbo organizes events in coworking spaces. They provide the space, we bring the people. Their members (companies and professionals) are exactly who we are looking for. What do you think?",
+        type: "opts",
+        options: [
+          { val: "Smart", lbl: "Smart — they already have a community that we would otherwise have to cold-call" },
+          { val: "Dangerous", lbl: "Dangerous — to become dependent and they could change the rules" },
+          { val: "Stepping stone", lbl: "Fine as a stepping stone — but eventually you want your own locations" },
+          { val: "Doesn't matter", lbl: "The location doesn't matter to me — it's about who is there" }
+        ]
+      },
+      {
+        id: "q2",
+        title: "What would truly draw you to a Buzbo event?",
+        desc: "Not what you'd say to be polite — what you honestly think.",
+        type: "opts",
+        options: [
+          { val: "Know who's coming", lbl: "Knowing in advance who's coming — and why we're a match" },
+          { val: "Unexpected meeting", lbl: "The chance to meet someone I would normally never cross paths with" },
+          { val: "Speak to manager", lbl: "Speaking to a manager without it feeling like a job interview" },
+          { val: "Fun evening", lbl: "Just a fun evening with smart people — the rest is a bonus" }
+        ]
+      },
+      {
+        id: "q3",
+        title: "How would you organize this event? You are the founder for a night.",
+        desc: "Choose the setup you would execute if you were Buzbo.",
+        type: "cards",
+        options: [
+          { val: "Pre-matched", title: "Pre-matched conversations", sub: "You know beforehand who you're talking to and why" },
+          { val: "Open app", title: "Open drinks + app suggestions", sub: "Walk around freely, app shows who you should talk to" },
+          { val: "Pitch", title: "Pitch round + networking", sub: "Everyone briefly introduces themselves, then free networking" },
+          { val: "Thematic", title: "Thematic by sector", sub: "Sales, marketing or tech — focused group" }
+        ]
+      },
+      {
+        id: "q4",
+        title: "The local host — experienced networker or enthusiastic starter?",
+        desc: "Someone from the city guides the evening. What gives you more confidence?",
+        type: "opts",
+        options: [
+          { val: "Experienced", lbl: "Experienced — someone with a name and network. Credibility matters." },
+          { val: "Starter", lbl: "Enthusiastic student or starter — energy and authenticity beat status" },
+          { val: "Doesn't matter", lbl: "Doesn't matter — as long as the match fits the Buzbo vibe" },
+          { val: "No host", lbl: "Rather no host — let the community do it themselves" }
+        ]
+      },
+      {
+        id: "q5",
+        title: "A career coach or expert at the event — added value or not?",
+        desc: "Some events have a speaker or expert. Buzbo events are about connection, not advice. But maybe you'd still want someone with insight?",
+        type: "opts",
+        options: [
+          { val: "No", lbl: "No — I come for the people, not for a talk by an expert" },
+          { val: "Yes brief", lbl: "Yes but briefly — 10 mins max, a sharp statement about work and values" },
+          { val: "Free consult", lbl: "Only if it directly benefits me — e.g. a free short consultation" },
+          { val: "Doesn't matter", lbl: "Really doesn't matter to me" }
+        ]
+      },
+      {
+        id: "q6",
+        title: "What is the biggest risk of a Buzbo event?",
+        desc: "We think we can solve this — but maybe you see something we missed.",
+        type: "opts",
+        options: [
+          { val: "Job interview", lbl: "It still feels like a job interview — people are on their guard" },
+          { val: "Imbalance", lbl: "Too few managers, too many professionals — imbalance in the room" },
+          { val: "Unknown", lbl: "People don't know Buzbo yet — too little trust to attend" },
+          { val: "Regular drinks", lbl: "It just becomes a regular networking drinks — no distinction from what exists" }
+        ]
+      },
+      {
+        id: "q7",
+        title: "An event every 6 weeks per city. Realistic or too ambitious?",
+        desc: "We want to make this scalable — The Hague first, then Amsterdam, Rotterdam, Utrecht. What do you think?",
+        type: "opts",
+        options: [
+          { val: "Realistic", lbl: "Realistic — if you have good local hosts driving it" },
+          { val: "Ambitious", lbl: "Too ambitious — start with 1 city, do it exceptionally well, then scale" },
+          { val: "Frequency high", lbl: "Frequency is too high — people disengage if it becomes too common" },
+          { val: "Underestimated", lbl: "Underestimating execution — this takes much more energy than you think" }
+        ]
+      },
+      {
+        id: "q8",
+        title: "If you were organizing this event — what is the first thing you arrange?",
+        desc: "You are the founder for a night. First priority? We are looking for someone to organize these events with me; are you or do you know someone?",
+        type: "text",
+        placeholder: "E.g.: the right venue, the first 5 business managers confirmed... And as for the extra question: Yes, it's me! / I know someone."
+      }
+    ]
+  }
+};
+
+let currentLang = 'nl';
+let step = 0;
+const totalSteps = 8;
+let answers = {};
+let isDone = false;
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.innerText.toLowerCase() === lang);
+  });
+  render();
+}
+
+function selectSingle(qId, val) {
+  answers[qId] = val;
+  render();
+}
+
+function updateOpen(qId, val) {
+  answers[qId + '_open'] = val;
+}
+
+function setFinalValue(val) {
+  answers['q8'] = val;
+}
+
+function next() {
+  const d = content[currentLang];
+  const qId = d.questions[step].id;
+  
+  if (step === totalSteps - 1) {
+    const textarea = document.getElementById('q8t');
+    if (textarea) setFinalValue(textarea.value);
+    submitSurvey();
+  } else {
+    // Collect the open answer for current step
+    const openArea = document.getElementById(qId + '_open');
+    if (openArea) updateOpen(qId, openArea.value);
+    
+    step++;
+    render();
+  }
+}
+
+function prev() {
+  if (step > 0) {
+    // Also save current open state just in case
+    const d = content[currentLang];
+    const qId = d.questions[step].id;
+    const openArea = document.getElementById(qId + '_open');
+    if (openArea) updateOpen(qId, openArea.value);
+      
+    step--;
+    render();
+  }
+}
+
+async function submitSurvey() {
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(answers)
+    });
+    
+    if (response.ok) {
+      isDone = true;
+      render();
+    } else {
+      alert("Er ging iets mis. Probeer het opnieuw / Something went wrong. Please try again.");
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  } catch (err) {
+    alert("Er ging iets mis. Probeer het opnieuw / A network error occurred.");
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+function render() {
+  const container = document.getElementById('survey-container');
+  const d = content[currentLang];
+  
+  if (isDone) {
+    document.querySelector('.prog').style.display = 'none';
+    container.innerHTML = `
+      <div class="qb on">
+        <div class="done">
+          <div class="done-av">b</div>
+          <div class="done-t">${d.done.title}</div>
+          <div class="done-s">${d.done.sub}</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('pf').style.width = Math.round(((step + 1) / totalSteps) * 100) + '%';
+  
+  const q = d.questions[step];
+  let inputHtml = "";
+  
+  const openValue = answers[q.id + '_open'] || '';
+
+  if (q.type === 'opts') {
+    inputHtml = `<div class="opts">` + q.options.map(o => `
+      <button class="opt ${answers[q.id] === o.val ? 'sel' : ''}" onclick="selectSingle('${q.id}', '${o.val}')">${o.lbl}</button>
+    `).join('') + `</div>`;
+    inputHtml += `<textarea id="${q.id}_open" class="other-input" placeholder="${d.ui.other_placeholder}">${openValue}</textarea>`;
+  } else if (q.type === 'cards') {
+    inputHtml = `<div class="grid2">` + q.options.map(o => `
+      <div class="card ${answers[q.id] === o.val ? 'sel' : ''}" onclick="selectSingle('${q.id}', '${o.val}')">
+        <div class="ct">${o.title}</div>
+        <div class="cs">${o.sub}</div>
+      </div>
+    `).join('') + `</div>`;
+    inputHtml += `<textarea id="${q.id}_open" class="other-input" placeholder="${d.ui.other_placeholder}">${openValue}</textarea>`;
+  } else if (q.type === 'text') {
+    inputHtml = `<textarea id="${q.id}t" placeholder="${q.placeholder}">${answers[q.id] || ''}</textarea>`;
+  }
+
+  const isLast = step === totalSteps - 1;
+
+  container.innerHTML = `
+    <div class="qb on">
+      <div class="qn">${d.ui.question} ${step + 1} ${d.ui.of} ${totalSteps}</div>
+      <div class="qt">${q.title}</div>
+      <div class="qs">${q.desc}</div>
+      ${inputHtml}
+      
+      <div class="nav">
+        <span class="cnt">${step + 1} / ${totalSteps}</span>
+        <div class="nav-btns">
+          ${step > 0 ? `<button class="btn" onclick="prev()">${d.ui.back}</button>` : `<div></div>`}
+          <button id="submitBtn" class="btn p" onclick="next()">
+            <span class="txt">${isLast ? d.ui.submit : d.ui.next}</span>
+            <span class="spinner"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.onload = render;
+</script>
+
+</body>
+</html>
